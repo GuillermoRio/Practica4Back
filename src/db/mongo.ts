@@ -1,26 +1,27 @@
 import { Db, MongoClient } from "mongodb";
 import dotenv from "dotenv";
+import { dbName } from "../utils";
 
 dotenv.config();
 
 let client: MongoClient;
-let dB: Db;
-const dbName = "Semanas";
+let db: Db;
 
 export const connectToMongoDB = async () => {
     try{
         const mongoUrl = process.env.MONGO_URL;
         client = new MongoClient(mongoUrl!);
         await client.connect();
-        dB = client.db(dbName);
+
+        db = client.db(dbName);
         console.log("Estás conectado al mondongo cosa guapa!");
     }
     catch(err){
-        console.log("Error del mondongo baby: ", err)
+        console.log("Error del mondongo.", err)
     }
 };
 
-export const getDB = ():Db => dB;
+export const getDB = ():Db => db;
 
 
 export const closeMongoDB = async () => {

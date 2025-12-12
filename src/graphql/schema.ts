@@ -9,11 +9,22 @@ export const typeDefs = gql`
     password: String!
   }
   input LoginInput {
-    username: String!
     email: String!
     password: String!
   }
-  #input CreateProjectInput {}input UpdateTaskInput {}
+  input CreateProjectInput {
+    name: String!
+    description: String!
+    endDate: String!
+  }
+  input UpdateProjectInput {
+    name: String
+    description: String
+    startDate: String
+    endDate: String
+    members: [ID!]
+  }
+
   type User {
     _id: ID!
     username: String!
@@ -47,17 +58,17 @@ export const typeDefs = gql`
 
   type Query {
     myProjects: [Projects]!
-    #projectDetails(projectId: ID!): Projects!
-    #users: [User]!
-    #me: User
-    #videoGames: [VideoGame]!
-    #videoGame(id: ID!): VideoGame
+    projectDetails(projectId: ID!): Projects!
+    users: [User]!
   }
 
   type Mutation {
     register(input: RegisterInput!): AuthPayload!
     login(input: LoginInput!): AuthPayload!
-    #addVideoGame(name: String!, platform: String!, date: String!): VideoGame!
+    
+    createProject(input: CreateProjectInput!): Projects!
+    updateProject(id: ID!, input: UpdateProjectInput!): Projects!
+    deleteProject(name: String!): Projects!
     #addVideoGameToMyLibrary(videoGameId: ID!): User!
   }
 `;
